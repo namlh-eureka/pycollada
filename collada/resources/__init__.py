@@ -1,4 +1,4 @@
-from importlib import resources
+from pathlib import Path
 
 
 def resource_string(file_name: str) -> str:
@@ -16,4 +16,4 @@ def resource_string(file_name: str) -> str:
     value
       The contents of the file.
     """
-    return resources.files("collada").joinpath("resources", file_name).read_text()
+    return Path(__file__).with_name(file_name).read_text(encoding="utf-8")

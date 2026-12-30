@@ -1,11 +1,11 @@
-from functools import cache
+from functools import lru_cache
 
 from collada.xmlutil import ElementMaker, COLLADA_NS
 
 E = ElementMaker(namespace=COLLADA_NS, nsmap={None: COLLADA_NS})
 
 
-@cache
+@lru_cache(maxsize=None)
 def tag(text, namespace=None):
     """
     Tag a text key with the collada namespace, by default:
@@ -33,7 +33,7 @@ def tagger(namespace=None):
     :return:
       tag() function
     """
-    @cache
+    @lru_cache(maxsize=None)
     def tag(text):
         return '{%s}%s' % (namespace, text)
 
